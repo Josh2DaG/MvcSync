@@ -87,9 +87,12 @@ namespace MvcSync.Services
 
                     if (classPropertyMatch.Success)
                     {
+                        // First letter of class property name should be uppercase to match backend model property names
+                        string name = classPropertyMatch.Groups[1].Value;
+                        name = Char.ToUpperInvariant(name[0]) + name.Substring(1);
                         CompareClassPropertyModel prop = new CompareClassPropertyModel()
                         {
-                            Name = classPropertyMatch.Groups[1].Value,
+                            Name = name,
                             DataTypeName = classPropertyMatch.Groups[2].Value,
                         };
 

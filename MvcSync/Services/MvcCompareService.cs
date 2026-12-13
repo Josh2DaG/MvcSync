@@ -101,8 +101,20 @@ namespace MvcSync.Services
                 // Iterate backend model props to match to frontend model
                 foreach (var prop in beModel.Properties)
                 {
-                    // If the property names and data types match, set their sync = true
+                    // Check whether property names and data types match. If the names do not match, the property is unsynced.
                     CompareClassPropertyModel? pModel = feModel?.Properties.Where(p => p.Name == prop.Name).FirstOrDefault();
+                    if (pModel != null)
+                    {
+                        // If data types match, set sync status to synced. If not, set to partial.
+                        if (pModel.DataType == prop.DataType)
+                        {
+                            pModel.SyncStatus = SyncType.Synced;
+                        }
+                        else
+                        {
+                            pModel.SyncStatus = SyncType.Partial;
+                        }
+                    }
                 }
             }
 

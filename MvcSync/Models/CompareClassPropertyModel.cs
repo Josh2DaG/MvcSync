@@ -7,6 +7,6 @@ namespace MvcSync.Models
         public string Name { get; set; }
         public string DataTypeName { get; set; }
         public DataType DataType { get; set; }
-        public bool IsSynched { get; set; }
+        public SyncType SyncStatus { get; set; } = SyncType.DeSynced;
     }
 }
