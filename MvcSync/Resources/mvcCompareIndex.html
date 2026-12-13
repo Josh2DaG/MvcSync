@@ -1,0 +1,73 @@
+<html>
+<head>
+    <style>
+        /* General Styling */
+        body {
+            margin: 0;
+        }
+
+        div.app-area {
+            display: grid;
+            grid-template-columns: auto auto auto;
+            padding: 25px 50px;
+            background-color: #3d404f;
+        }
+
+        .warn {
+            color: red;
+            font-style: italic;
+        }
+
+        /* Header Styles */
+        div.hero {
+            width: 100%;
+            height: 150px;
+            background: #2A7B9B;
+            background: linear-gradient(90deg,rgba(42, 123, 155, 1) 0%, rgba(162, 101, 252, 1) 87%, rgba(237, 170, 83, 1) 100%);
+            display: flex;
+            grid-column-start: 1;
+            grid-column-end: 3;
+        }
+
+        div.hero-text {
+            color: white;
+            background: #82b1e0;
+            background: radial-gradient(circle,rgba(232, 232, 232, 0.32) 0%, rgba(230, 230, 230, 0.24) 38%, rgba(130, 177, 224, 0) 100%);
+            margin: auto;
+            font-size: 3em;
+        }
+
+        /* App Styles */
+        div.left-column {
+            grid-column: 1;
+        }
+
+        div.center-column {
+            grid-column: 2;
+        }
+
+        div.right-column {
+            grid-column: 3;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-area">
+        <div class="hero">
+            <div class="hero-text">MVC Compare</div>
+        </div>
+        <div class='left-column'>
+            <h3>Synced Models</h3>
+            {{SYNCED_MODELS}}
+        </div>
+        <div class='center-column'>
+            <h3>Model Errors</h3>
+            {{BACKEND_MODELS}}
+        </div>
+        <div class='right-column'>
+            <h3>Model Details</h3>
+            {{FRONTEND_MODELS}}
+        </div>
+    </div>
+</body>
+</html>
